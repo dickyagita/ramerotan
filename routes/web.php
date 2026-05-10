@@ -1,0 +1,20 @@
+<?php
+
+use App\Livewire\Pages\AboutPage;
+use App\Livewire\Pages\ArticleDetailPage;
+use App\Livewire\Pages\ArticleIndexPage;
+use App\Livewire\Pages\CatalogPage;
+use App\Livewire\Pages\ContactPage;
+use App\Livewire\Pages\GalleryPage;
+use App\Livewire\Pages\HomePage;
+use App\Livewire\Pages\ProductDetailPage;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', HomePage::class)->name('home');
+Route::get('/tentang-kami', AboutPage::class)->name('about');
+Route::get('/produk', CatalogPage::class)->name('products.index');
+Route::get('/produk/{slug}', ProductDetailPage::class)->name('products.show');
+Route::get('/galeri', GalleryPage::class)->name('gallery');
+Route::get('/kontak', ContactPage::class)->name('contact');
+Route::get('/artikel', ArticleIndexPage::class)->name('articles.index');
+Route::get('/artikel/{slug}', ArticleDetailPage::class)->name('articles.show');

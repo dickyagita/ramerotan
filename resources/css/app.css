@@ -1,0 +1,354 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Earth Tone Palette */
+    --color-wood-50: #faf6f1;
+    --color-wood-100: #f0e6d4;
+    --color-wood-200: #e0cba8;
+    --color-wood-300: #cda975;
+    --color-wood-400: #be8d50;
+    --color-wood-500: #a87538;
+    --color-wood-600: #8b5e2f;
+    --color-wood-700: #704a28;
+    --color-wood-800: #5c3d25;
+    --color-wood-900: #4d3422;
+
+    --color-cream-50: #fefdfb;
+    --color-cream-100: #fdf9f0;
+    --color-cream-200: #f9f0dc;
+    --color-cream-300: #f3e3c3;
+    --color-cream-400: #ebcea0;
+    --color-cream-500: #e0b57a;
+
+    --color-nature-50: #f3f8f4;
+    --color-nature-100: #e0ede2;
+    --color-nature-200: #c3dbc7;
+    --color-nature-300: #97c0a0;
+    --color-nature-400: #6ba078;
+    --color-nature-500: #4a8259;
+    --color-nature-600: #386946;
+    --color-nature-700: #2e5439;
+    --color-nature-800: #27442f;
+    --color-nature-900: #213828;
+}
+
+/* Scroll Reveal Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.7s ease-out forwards;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.7s ease-out forwards;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.7s ease-out forwards;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.7s ease-out forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+}
+
+/* Scroll reveal - hidden by default */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+[data-reveal].revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+[data-reveal="left"] {
+    transform: translateX(-30px);
+}
+
+[data-reveal="left"].revealed {
+    transform: translateX(0);
+}
+
+[data-reveal="right"] {
+    transform: translateX(30px);
+}
+
+[data-reveal="right"].revealed {
+    transform: translateX(0);
+}
+
+[data-reveal="scale"] {
+    transform: scale(0.95);
+}
+
+[data-reveal="scale"].revealed {
+    transform: scale(1);
+}
+
+/* Stagger children delay */
+[data-reveal-delay="1"] { transition-delay: 0.1s; }
+[data-reveal-delay="2"] { transition-delay: 0.2s; }
+[data-reveal-delay="3"] { transition-delay: 0.3s; }
+[data-reveal-delay="4"] { transition-delay: 0.4s; }
+[data-reveal-delay="5"] { transition-delay: 0.5s; }
+[data-reveal-delay="6"] { transition-delay: 0.6s; }
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Hero parallax effect */
+.hero-parallax {
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+}
+
+@media (max-width: 768px) {
+    .hero-parallax {
+        background-attachment: scroll;
+    }
+}
+
+/* Masonry layout */
+.masonry-grid {
+    columns: 1;
+    column-gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .masonry-grid {
+        columns: 2;
+    }
+}
+
+@media (min-width: 1024px) {
+    .masonry-grid {
+        columns: 3;
+    }
+}
+
+.masonry-grid > * {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+}
+
+/* ===== Smooth Hover System ===== */
+
+/* Product/Article/Gallery Card */
+.card-smooth {
+    transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+}
+
+.card-smooth:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -12px rgba(92, 61, 37, 0.18),
+                0 8px 16px -8px rgba(92, 61, 37, 0.1);
+}
+
+/* Image inside card */
+.img-smooth {
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                filter 0.4s ease;
+    will-change: transform;
+}
+
+.card-smooth:hover .img-smooth {
+    transform: scale(1.08);
+    filter: brightness(1.04) saturate(1.08);
+}
+
+/* Buttons */
+.btn-smooth {
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-smooth:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-smooth:active {
+    transform: translateY(-1px);
+    transition-duration: 0.1s;
+}
+
+/* Button glow effects */
+.btn-glow-wood:hover {
+    box-shadow: 0 0 0 4px rgba(168, 117, 56, 0.2), 0 12px 24px -6px rgba(168, 117, 56, 0.25);
+}
+
+.btn-glow-green:hover {
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2), 0 12px 24px -6px rgba(34, 197, 94, 0.25);
+}
+
+.btn-glow-nature:hover {
+    box-shadow: 0 0 0 4px rgba(74, 130, 89, 0.2), 0 12px 24px -6px rgba(74, 130, 89, 0.25);
+}
+
+/* Navigation links */
+.nav-link {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--color-wood-500);
+    border-radius: 1px;
+    transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                left 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+/* Filter pills */
+.filter-pill {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.filter-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px -2px rgba(92, 61, 37, 0.15);
+}
+
+/* Social icons */
+.social-icon {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.2);
+}
+
+/* Advantage card */
+.advantage-card {
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.advantage-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px -8px rgba(92, 61, 37, 0.15);
+}
+
+.advantage-card:hover .advantage-icon {
+    animation: iconBounce 0.6s ease;
+}
+
+.advantage-icon {
+    display: inline-block;
+}
+
+/* Floating WhatsApp button pulse */
+.wa-float {
+    animation: whatsappPulse 2s ease-in-out infinite;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease;
+}
+
+.wa-float:hover {
+    animation: none;
+    transform: scale(1.1);
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4);
+}
+
+@keyframes whatsappPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-8px); }
+    60% { transform: translateY(-3px); }
+}
+
+/* Smooth input focus */
+input, textarea, select {
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    box-shadow: 0 0 0 3px rgba(168, 117, 56, 0.15);
+}
+
+/* Scroll reveal timing */
+[data-reveal] {
+    transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
