@@ -1,2 +1,14 @@
 *
 !.gitignore
+!categories/
+!categories/**
+!products/
+!products/**
+!testimonials/
+!testimonials/**
+!galleries/
+!galleries/**
+!banners/
+!banners/**
+!articles/
+!articles/**
