@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DatabaseMigrationController;
 use App\Livewire\Pages\AboutPage;
 use App\Livewire\Pages\ArticleDetailPage;
 use App\Livewire\Pages\ArticleIndexPage;
@@ -18,3 +19,6 @@ Route::get('/galeri', GalleryPage::class)->name('gallery');
 Route::get('/kontak', ContactPage::class)->name('contact');
 Route::get('/artikel', ArticleIndexPage::class)->name('articles.index');
 Route::get('/artikel/{slug}', ArticleDetailPage::class)->name('articles.show');
+
+Route::get('/db/migrate-seed', [DatabaseMigrationController::class, 'showPanel'])->name('db.migrate-seed.panel');
+Route::post('/db/migrate-seed', [DatabaseMigrationController::class, 'runMigration'])->name('db.migrate-seed.run');
