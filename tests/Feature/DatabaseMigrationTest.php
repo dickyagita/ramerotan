@@ -1,6 +1,9 @@
 <?php
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
+
+uses(RefreshDatabase::class);
 
 test('panel requires a valid token', function () {
     $response = $this->get(route('db.migrate-seed.panel'));
