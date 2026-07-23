@@ -17,7 +17,7 @@
                     <div class="aspect-square bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-sm mb-4">
                         @if($product->images && count($product->images))
                             @foreach($product->images as $i => $img)
-                            <img x-show="activeImage === {{ $i }}" src="{{ Storage::disk('public')->url($img) }}" alt="{{ $product->name }}" class="w-full h-full object-cover" x-transition>
+                            <img x-show="activeImage === {{ $i }}" src="{{ asset('storage/' . $img) }}" alt="{{ $product->name }}" class="w-full h-full object-cover" x-transition>
                             @endforeach
                         @else
                             <div class="w-full h-full flex items-center justify-center text-wood-300">
@@ -29,7 +29,7 @@
                     <div class="grid grid-cols-4 gap-3">
                         @foreach($product->images as $i => $img)
                         <button @click="activeImage = {{ $i }}" :class="activeImage === {{ $i }} ? 'ring-2 ring-wood-500' : ''" class="aspect-square rounded-xl overflow-hidden bg-white border border-cream-200">
-                            <img src="{{ Storage::disk('public')->url($img) }}" alt="" class="w-full h-full object-cover">
+                            <img src="{{ asset('storage/' . $img) }}" alt="" class="w-full h-full object-cover">
                         </button>
                         @endforeach
                     </div>
@@ -78,7 +78,7 @@
                     <a href="{{ route('products.show', $rp->slug) }}" wire:navigate class="card-smooth group bg-white rounded-2xl overflow-hidden shadow-sm border border-cream-200">
                         <div class="aspect-square overflow-hidden bg-cream-100">
                             @if($rp->images && count($rp->images))
-                                <img src="{{ Storage::disk('public')->url($rp->images[0]) }}" alt="{{ $rp->name }}" class="img-smooth w-full h-full object-cover">
+                                <img src="{{ asset('storage/' . $rp->images[0]) }}" alt="{{ $rp->name }}" class="img-smooth w-full h-full object-cover">
                             @else
                                 <div class="w-full h-full flex items-center justify-center text-wood-300"><svg class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div>
                             @endif
