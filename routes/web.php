@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DatabaseMigrationController;
+use App\Http\Controllers\OptimizeClearController;
 use App\Http\Controllers\StorageLinkController;
 use App\Livewire\Pages\AboutPage;
 use App\Livewire\Pages\ArticleDetailPage;
@@ -27,3 +28,5 @@ Route::post('/db/migrate-seed', [DatabaseMigrationController::class, 'runMigrati
 Route::get('/storage-link', [StorageLinkController::class, 'showPanel'])->name('storage.link.panel');
 Route::post('/storage-link', [StorageLinkController::class, 'runLink'])->name('storage.link.run');
 
+Route::get('/optimize-clear', [OptimizeClearController::class, 'showPanel'])->name('optimize.clear.panel');
+Route::post('/optimize-clear', [OptimizeClearController::class, 'runOptimizeClear'])->name('optimize.clear.run');
