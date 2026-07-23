@@ -3,6 +3,7 @@
 use App\Http\Controllers\DatabaseMigrationController;
 use App\Http\Controllers\OptimizeClearController;
 use App\Http\Controllers\StorageLinkController;
+use App\Http\Controllers\StoragePermissionController;
 use App\Livewire\Pages\AboutPage;
 use App\Livewire\Pages\ArticleDetailPage;
 use App\Livewire\Pages\ArticleIndexPage;
@@ -30,3 +31,6 @@ Route::post('/storage-link', [StorageLinkController::class, 'runLink'])->name('s
 
 Route::get('/optimize-clear', [OptimizeClearController::class, 'showPanel'])->name('optimize.clear.panel');
 Route::post('/optimize-clear', [OptimizeClearController::class, 'runOptimizeClear'])->name('optimize.clear.run');
+
+Route::get('/storage-permission', [StoragePermissionController::class, 'showPanel'])->name('storage.permission.panel');
+Route::post('/storage-permission', [StoragePermissionController::class, 'runPermission'])->name('storage.permission.run');
