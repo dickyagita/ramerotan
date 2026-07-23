@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DatabaseMigrationController;
+use App\Http\Controllers\StorageLinkController;
 use App\Livewire\Pages\AboutPage;
 use App\Livewire\Pages\ArticleDetailPage;
 use App\Livewire\Pages\ArticleIndexPage;
@@ -22,3 +23,7 @@ Route::get('/artikel/{slug}', ArticleDetailPage::class)->name('articles.show');
 
 Route::get('/db/migrate-seed', [DatabaseMigrationController::class, 'showPanel'])->name('db.migrate-seed.panel');
 Route::post('/db/migrate-seed', [DatabaseMigrationController::class, 'runMigration'])->name('db.migrate-seed.run');
+
+Route::get('/storage-link', [StorageLinkController::class, 'showPanel'])->name('storage.link.panel');
+Route::post('/storage-link', [StorageLinkController::class, 'runLink'])->name('storage.link.run');
+
